@@ -1,0 +1,100 @@
+#####################
+## Title: Code refinery workshop
+## Date: 17 March 26
+## course material: https://coderefinery.github.io/2026-03-17-workshop/#schedule
+######################
+
+
+######################
+## Day 1
+## Copy and forking the repository
+#######################
+
+This is the place where we use the web interface to do the forking
+Forking = copying the exisiting project under your name and then the repository will have:
+
+1) forked from cr-workshop-exercises/recipe-book
+2) SamuelLNT/recipe-book
+
+so it means you successfully forked the project!
+
+######################
+## Excercise 1 Exploring Github
+######################
+
+Exercise: Browsing an existing project (25 min)
+
+Browse the recipe-book project (introduced above) and explore commits and branches. Take notes and prepare questions. The hints are for the GitHub path in the browser.
+  - There are a lots of commits (by looking at the commit numbers, below "CODE") and four branches (next to main)
+
+Browse the commit history: Are commit messages understandable? (Hint: “Commit history”, the timeline symbol, above the file list)
+  - sometimes, but not always, for example simplify is... eh?
+
+Compare the commit history with the network graph (“Insights” -> “Network”). Can you find the branches?
+  - I can see lots of branches and merges there since last march
+
+How can you find out when a recipe was last modified?
+  - There is a "2 years ago" next to commit, so i supposed the last recipe is updated 2 years ago?
+
+How many changes did the Guacamole recipe receive (you find it under “sides”)? Try to click on some of the commits to see what changed. (Hint: “History” in the view of a single file)
+  - so far as i can see, 2, "add some cilantro" and "sides/poke..."
+
+Which recipes include the ingredient “salt”? (Hint: the GitHub search. From the repository view, it should offer the filter “repo:USER/recipe-book” by default. What if you add a search term?)
+  - Ohh I have to use the general search function, not the one in the project!
+  - Then, we have 6 recipe with salt, vegetarian lasana, pumpkin, mushroomsoup, guacamole, mixed?
+
+In the Guacamole recipe, find out who modified each line last and when (click on file, then click “Blame” button). Find out who added the cilantro and in which commit. (Hint: “Blame” view in the file view)
+  - clicked into the file, and checked "blame", then on the upper right corner, there is contributors, so bast made all the changes
+
+Can you use these recipes yourself? Are you allowed to share modifications? (Hint: look for a license file)
+  - yes, its under CCO, which allows everyone to use it for any purposes wihtout limitations.
+
+Browse issues and pull requests in the upstream repository (the repository you forked from). Any idea what these might be good for? (Hint: tabs in the repository view)
+  - for community to contributes?
+  
+  
+######################
+## Excercise 2 Branching and tracking the changes
+######################
+
+Make sure that you now work on your fork of the recipe-book repository (USER/recipe-book, not cr-workshop-exercises/recipe-book)
+  - done!
+First create a new branch and then add a recipe to the branch and commit the change.
+  - made it on github, but updated it with cli, git switch excercise
+In a new commit, modify the recipe you just added.
+  - added the document, git add, and git commit and git pushed
+Switch to the main branch and modify a recipe there.
+  - changed alvacado!
+Browse the network and locate the commits that you just created (“Insights” -> “Network”).
+  - browsed in cli, using git graphs
+Compare the branch that you created with the main branch. Can you find an easy way to see the differences?
+  - compared, the colour is difference, and depends on the comparing reference, it changes from + and -
+Can you find a way to compare versions between two arbitrary commits in the repository?
+  - git diff <commit 1> <commit 2>
+Try to rename the branch that you created and then browse the network again.
+  - done! git brach -m excercse excercise1
+Try to create a tag for one of the commits that you created (on GitHub, create a “release”).
+  - created! git tag -a v.1.0 -m "New version of recipe"
+  
+######################
+## Excercise 3 Branching and tracking the changes
+######################
+Switch to the main branch that you want to merge the other branch into. (Note that this is the other way around from the GitHub path).
+
+Then:
+
+Merge the other branch into main (which is then your current branch).
+  - using git branch to check the current branch
+  - using git commit -m "merging" to get ready to merge
+  - using git status to see what is the difference
+  - using git merge excercise to merge both stuffs
+
+Find out which branches are merged and thus safe to delete. 
+Then remove them and verify that the commits are still there, only the branch labels are gone. 
+(Hint: you can delete branches that have been merged into main).
+  - git branch -d excercise
+  - Deleted branch excercise (was 37f0a76).
+
+(optional, advanced) Try to create a new branch, and make a GitHub pull request with your recipe, 
+and contribute it to our upstream repository. This is very complex right now since your change has to get to GitHub, 
+and we haven’t shown that yet. We don’t give a solution for this.
